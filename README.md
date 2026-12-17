@@ -4,7 +4,7 @@
 
 > Which ACC men's basketball teams are as good as their records, and which ones built their records on easy opponents?
 
-<!-- STAGED FOR YOU TO WRITE: every "TODO" below is yours. The facts in the "notes" blocks come from the final notebook run on 2026-12-16. Use them, put them in your own words, and delete the notes before you submit. -->
+<!-- STAGED FOR YOU TO WRITE: every "TODO" below is yours. The facts in the "notes" blocks come from the final notebook run on 2026-12-17. Use them, put them in your own words, and delete the notes before you submit. -->
 
 ## Team
 
@@ -19,7 +19,7 @@
 
 _TODO: one short paragraph. What did you set out to learn, and what did you find?_
 
-> **Notes (delete before submitting).** Record and rating correlate only 0.52 across the 18 teams. Records that run ahead of the rating: Pittsburgh (11-1, 1st in win %, 13th in efficiency margin), Boston College (9-3, 7th in win %, 15th in efficiency margin), California (9-3, 7th in win %, 14th in efficiency margin), SMU (10-2, 3rd in win %, 9th in efficiency margin), Syracuse (8-2, 5th in win %, 11th in efficiency margin) and Wake Forest (9-3, 7th in win %, 12th in efficiency margin). Ratings ahead of the record: Louisville (7-4, 16th in win %, 4th in efficiency margin), North Carolina (8-3, 13th in win %, 7th in efficiency margin) and Miami (9-3, 7th in win %, 3rd in efficiency margin). The favorite by pre-game Barthag won 93 (76.2%) of 122 games.
+> **Notes (delete before submitting).** Record and rating correlate only 0.56 across the 18 teams. Records that run ahead of the rating: Pittsburgh (11-1, 1st in win %, 13th in efficiency margin), Syracuse (9-2, 4th in win %, 11th in efficiency margin), Boston College (9-3, 8th in win %, 15th in efficiency margin), SMU (10-2, 3rd in win %, 9th in efficiency margin), California (9-3, 8th in win %, 14th in efficiency margin) and Wake Forest (9-3, 8th in win %, 12th in efficiency margin). Ratings ahead of the record: Louisville (8-4, 15th in win %, 4th in efficiency margin) and North Carolina (8-3, 14th in win %, 7th in efficiency margin). The favorite by pre-game Barthag won 97 (77.0%) of 126 games.
 
 ## Links
 
@@ -34,10 +34,10 @@ _TODO: one short paragraph. What did you set out to learn, and what did you find
 
 | Source | Address | Pulled |
 |---|---|---|
-| Bart Torvik team ratings (live CSV) | https://barttorvik.com/2027_team_results.csv | Saved snapshots: 2026-12-16 (`raw/torvik/torvik_YYYY-MM-DD.csv`) |
-| Bart Torvik daily ratings archive | https://barttorvik.com/timemachine/bundles/2027_team_results_daily.zip | Downloaded 2026-12-16. Used for every day from 2026-11-18 with no saved CSV (28 snapshots) |
-| ESPN scoreboard (JSON) | `https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?groups=2&dates=YYYYMMDD&limit=200` | Every date 2026-11-01 through 2026-12-15, pulled 2026-12-16 |
-| ESPN game summary (JSON) | `https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=GAME_ID` | 210 finished games, pulled 2026-12-16 |
+| Bart Torvik team ratings (live CSV) | https://barttorvik.com/2027_team_results.csv | Saved snapshots: 2026-12-16, 2026-12-17 (`raw/torvik/torvik_YYYY-MM-DD.csv`) |
+| Bart Torvik daily ratings archive | https://barttorvik.com/timemachine/bundles/2027_team_results_daily.zip | Downloaded 2026-12-17. Used for every day from 2026-11-18 with no saved CSV (28 snapshots) |
+| ESPN scoreboard (JSON) | `https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?groups=2&dates=YYYYMMDD&limit=200` | Every date 2026-11-01 through 2026-12-16, pulled 2026-12-17 |
+| ESPN game summary (JSON) | `https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=GAME_ID` | 214 finished games, pulled 2026-12-17 |
 
 The ESPN raw JSON (~100 MB) is not committed. Section 1 of the notebook rebuilds it from the source. The Torvik snapshots are committed, because a day that was not saved cannot be downloaded again.
 
@@ -53,14 +53,14 @@ Requirements: `pandas`, `matplotlib`, `requests`, `fastapi`, and `uvicorn` (the 
 
 ## The database: `acc.db`
 
-| Table | One row per | Primary key | Rows (2026-12-16) |
+| Table | One row per | Primary key | Rows (2026-12-17) |
 |---|---|---|---|
-| `teams` | team that appears in our games (ESPN id, ESPN name, Torvik name, ACC flag) | `team_id` | 168 |
-| `team_crosswalk` | spelling of a team in a source (`espn`, `espn_display`, `torvik`) and how it was matched | `(source, source_name)` | 503 |
-| `ratings` | Division I team per snapshot date (adjoe, adjde, Barthag, rank, tempo, sos, WAB) | `(snapshot_date, team)` | 10,585 |
-| `games` | finished game: Eastern date, UTC start, home/away ids, scores, neutral flag | `game_id` | 210 |
-| `team_games` | team per game: points for/against, margin, home/away/neutral, box score totals, estimated possessions | `(game_id, team_id)` | 420 |
-| `player_games` | player per game: minutes, points, rebounds, assists, steals, blocks, turnovers, shooting | `(game_id, athlete_id)` | 4,564 |
+| `teams` | team that appears in our games (ESPN id, ESPN name, Torvik name, ACC flag) | `team_id` | 170 |
+| `team_crosswalk` | spelling of a team in a source (`espn`, `espn_display`, `torvik`) and how it was matched | `(source, source_name)` | 509 |
+| `ratings` | Division I team per snapshot date (adjoe, adjde, Barthag, rank, tempo, sos, WAB) | `(snapshot_date, team)` | 10,950 |
+| `games` | finished game: Eastern date, UTC start, home/away ids, scores, neutral flag | `game_id` | 214 |
+| `team_games` | team per game: points for/against, margin, home/away/neutral, box score totals, estimated possessions | `(game_id, team_id)` | 428 |
+| `player_games` | player per game: minutes, points, rebounds, assists, steals, blocks, turnovers, shooting | `(game_id, athlete_id)` | 4,644 |
 
 ## The API
 
@@ -87,7 +87,7 @@ pip install "uvicorn[standard]" fastapi
 mkdir -p ~/my_fastapi
 ```
 
-Upload `api/main.py` **and** `acc.db` into `~/my_fastapi/` (Files tab). Then check the database arrived at its real size (about 2.0 MB, never 0 bytes):
+Upload `api/main.py` **and** `acc.db` into `~/my_fastapi/` (Files tab). Then check the database arrived at its real size (about 2.1 MB, never 0 bytes):
 
 ```bash
 ls -lh ~/my_fastapi/acc.db
@@ -112,12 +112,12 @@ Then put the address in the table above and in `API_URL` in notebook section 6, 
 _TODO: three to five bullets, each with its number and the number of games it rests on._
 
 > **Notes (delete before submitting).** All of these come from notebook section 4.
-> - Q1: records ahead of ratings: Pittsburgh, Boston College, California, SMU, Syracuse and Wake Forest; ratings ahead of records: Louisville, North Carolina and Miami (correlation 0.52).
-> - Q2: hardest schedule Louisville (0.728), easiest Syracuse (0.424); our ranking vs. Torvik's `sos` rank correlation 0.97.
-> - Q3: most reliant on close wins: SMU (3 of 10 wins), Notre Dame (3 of 10 wins) and North Carolina (2 of 8 wins); trending up: Wake Forest (+3.8) and Syracuse (+3.4); trending down: North Carolina (-9.8) and Boston College (-7.1).
-> - Q4: the gap between raw and adjusted margin correlates -0.85 with opponent strength. Most inflated raw numbers: Wake Forest (raw +22.7 vs. adjusted +14.1), Syracuse (raw +21.9 vs. adjusted +14.5) and Florida State (raw +21.8 vs. adjusted +14.7).
-> - Q5: most dependent on one scorer: NC State (Paul McNeil Jr., 24.4% of points), Florida State (Sebastian Rancik, 23.8% of points) and North Carolina (Terrence Brown, 23.7% of points).
-> - Q6: favorite won 93 (76.2%) of 122 games, and 49 of 49 when the Barthag gap was 0.30 or more.
+> - Q1: records ahead of ratings: Pittsburgh, Syracuse, Boston College, SMU, California and Wake Forest; ratings ahead of records: Louisville and North Carolina (correlation 0.56).
+> - Q2: hardest schedule Louisville (0.688), easiest Syracuse (0.394); our ranking vs. Torvik's `sos` rank correlation 0.98.
+> - Q3: most reliant on close wins: SMU (3 of 10 wins), Notre Dame (3 of 10 wins) and North Carolina (2 of 8 wins); trending up: Syracuse (+10.4) and Wake Forest (+3.8); trending down: North Carolina (-9.8) and Florida State (-9.4).
+> - Q4: the gap between raw and adjusted margin correlates -0.85 with opponent strength. Most inflated raw numbers: Syracuse (raw +27.5 vs. adjusted +14.4), Miami (raw +36.0 vs. adjusted +26.9) and Wake Forest (raw +22.7 vs. adjusted +14.1).
+> - Q5: most dependent on one scorer: NC State (Paul McNeil Jr., 24.4% of points), Florida State (Sebastian Rancik, 23.7% of points) and North Carolina (Terrence Brown, 23.7% of points).
+> - Q6: favorite won 97 (77.0%) of 126 games, and 53 of 53 when the Barthag gap was 0.30 or more.
 
 ## Reflection
 
@@ -128,28 +128,28 @@ _Which names failed to match, how did you fix them, and what would have happened
 
 TODO
 
-> **Notes (delete).** The automatic pass (lowercase, `&` → and, St./State, punctuation stripped, trying ESPN's location, short name, and display name) matched 159 of 168 ESPN teams. Fixed by hand: Miami → Miami FL, NC State → N.C. State, Ole Miss → Mississippi, UConn → Connecticut, UAlbany → Albany, SE Louisiana → Southeastern Louisiana, Long Island University → LIU, Texas A&M-Corpus Christi → Texas A&M Corpus Chris. Left unmatched because it has no Torvik row (not Division I): Adams State. The notebook asserts that all 18 ACC teams match and that no Torvik row is used twice. An unmatched ACC school drops out of every inner join to `ratings` without any error message. Think about which answers would then cover 17 teams.
+> **Notes (delete).** The automatic pass (lowercase, `&` → and, St./State, punctuation stripped, trying ESPN's location, short name, and display name) matched 161 of 170 ESPN teams. Fixed by hand: Miami → Miami FL, NC State → N.C. State, Ole Miss → Mississippi, UConn → Connecticut, UAlbany → Albany, SE Louisiana → Southeastern Louisiana, Long Island University → LIU, Texas A&M-Corpus Christi → Texas A&M Corpus Chris. Left unmatched because it has no Torvik row (not Division I): Adams State. The notebook asserts that all 18 ACC teams match and that no Torvik row is used twice. An unmatched ACC school drops out of every inner join to `ratings` without any error message. Think about which answers would then cover 17 teams.
 
 ### 2. A pipeline decision
 _Choose one decision. What else could you have done, and how might your results have changed?_
 
 TODO
 
-> **Notes (delete).** Candidates from the decision log (notebook section 5): (a) game dates from Eastern time, which moved 135 of 210 games to the previous day; (b) unrated opponents kept in records but left out of the Q2 average and Q6 (1 game); (c) possessions estimated as FGA − OREB + TO + 0.475·FTA, averaged across both teams; (d) Q6 snapshots filled from Torvik's daily archive with a strict "dated before the game" rule.
+> **Notes (delete).** Candidates from the decision log (notebook section 5): (a) game dates from Eastern time, which moved 139 of 214 games to the previous day; (b) unrated opponents kept in records but left out of the Q2 average and Q6 (1 game); (c) possessions estimated as FGA − OREB + TO + 0.475·FTA, averaged across both teams; (d) Q6 snapshots filled from Torvik's daily archive with a strict "dated before the game" rule.
 
 ### 3. Trust
 _If the pipeline ran automatically every morning for the rest of the season, what would break first, and how would you find out?_
 
 TODO
 
-> **Notes (delete).** Things that actually came up or nearly did: Torvik refuses requests from Colab; Torvik retired the per-day archive files in favor of a season bundle; the live CSV already includes games from the evening it was downloaded (Miami 10-3 on Torvik vs. 9-3 in our games, Florida State 9-3 on Torvik vs. 8-3 in our games, Syracuse 9-2 on Torvik vs. 8-2 in our games and California 9-3 on Torvik vs. 8-3 in our games); one team-game's player points don't add up to the team score (1 of 420); ESPN's JSON is undocumented. The pipeline's `require()` helper and asserts fail loudly.
+> **Notes (delete).** Things that actually came up or nearly did: Torvik refuses requests from Colab; Torvik retired the per-day archive files in favor of a season bundle; the live CSV already includes games from the evening it was downloaded (California 9-3 on Torvik vs. 8-3 in our games); one team-game's player points don't add up to the team score (1 of 428); ESPN's JSON is undocumented. The pipeline's `require()` helper and asserts fail loudly.
 
 ### 4. Your numbers and Torvik's
 _Describe a place where your own calculation and Torvik's rating told different stories. Which did you believe, and why?_
 
 TODO
 
-> **Notes (delete).** Q4 is the natural one: Louisville has a raw margin of +10.9 per 100 possessions but Torvik's adjusted margin is +23.6, against the toughest schedule (opponents' average Barthag 0.728). Wake Forest is the reverse: raw +22.7, adjusted +14.1. Or Q2: Virginia Tech ranks 12th by our average opponent Barthag but 9th by Torvik's sos.
+> **Notes (delete).** Q4 is the natural one: Louisville has a raw margin of +11.9 per 100 possessions but Torvik's adjusted margin is +23.1, against the toughest schedule (opponents' average Barthag 0.688). Syracuse is the reverse: raw +27.5, adjusted +14.4. Or Q2: Stanford ranks 8th by our average opponent Barthag but 10th by Torvik's sos.
 
 ### 5. Teamwork
 _How did your team divide the work, and what would you change with another week?_
