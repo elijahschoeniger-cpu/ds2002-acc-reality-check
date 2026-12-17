@@ -1,0 +1,10 @@
+# ESPN raw JSON is ~100 MB; the notebook rebuilds it from the source (section 1).
+raw/espn/
+# Torvik snapshots are kept: a day that was not saved cannot be downloaded again.
+
+__pycache__/
+.ipynb_checkpoints/
+*.pyc
+.env
+build/
+_test.ipynb
