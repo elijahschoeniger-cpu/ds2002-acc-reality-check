@@ -152,17 +152,18 @@ TODO
 ### 5. Teamwork
 _How did your team divide the work, and what would you change with another week?_
 
-TODO
+Eli - in charge of extracting, transforming, and loading data for project. Also, organizing colab and API calls
+AJ - in charge of developing presentation, writing report, and verifying API implementation
 
 ## Presentation outline (≤ 8 minutes, every member speaks)
 
 | Part | Time | Speaker | One-sentence claim with its number |
 |---|---|---|---|
-| The question | 0.5 min | TODO | TODO |
-| Data and pipeline, plus one decision you can defend | 1.5 min | TODO | TODO |
-| Findings, Q1 to Q6 | 4 min | TODO | TODO |
-| Live API call | 1 min | TODO | TODO |
-| What broke | 1 min | TODO | TODO |
+| The question | 0.5 min | AJ Amos | TODO |
+| Data and pipeline, plus one decision you can defend | 1.5 min | AJ Amos | TODO |
+| Findings, Q1 to Q6 | 4 min | Elijah Schoeniger | TODO |
+| Live API call | 1 min | AJ Amos | TODO |
+| What broke | 1 min | Elijah Schoeniger | TODO |
 
 ## Submission checklist (due Fri Dec 18, 11:59 pm ET)
 
