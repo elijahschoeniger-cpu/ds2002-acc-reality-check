@@ -8,10 +8,8 @@
 
 | Name | GitHub | Role / main contributions |
 |------|--------|---------------------------|
-| Elijah Schoeniger | elijahschoeniger-cpu | Torvik ratings and the name crosswalk |
-| Elijah Schoeniger | elijahschoeniger-cpu | ESPN pulls and box scores |
-| Elijah Schoeniger | elijahschoeniger-cpu | SQLite schema and the six queries |
-| AJ Amos | pizzeman | The API, plus chart 4 (drawn by someone who did not write the API) |
+| Elijah Schoeniger | elijahschoeniger-cpu | Torvik ratings and the name crosswalk, ESPN pulls and box scores, SQLite schema and the six queries, the API |
+| AJ Amos | pizzeman | Chart 4 from the API (the brief requires someone who did not write the API), presentation, report, API testing |
 
 ## Summary
 
@@ -39,7 +37,7 @@ The ESPN raw JSON (~100 MB) is not committed. Section 1 of the notebook rebuilds
 
 ## How to run
 
-1. Open `2026-12-18 — ACC Reality Check — Capstone.ipynb` in Colab, Kaggle, or Jupyter, with this repository as the working folder. In Colab, clone the repo or mount Drive first, and keep `raw/` and `acc.db` in Drive.
+1. Open `2026-12-18 — ACC Reality Check — Capstone.ipynb` in Colab (use the **Open in Colab** button at the top of the notebook) or in Jupyter. The first code cell clones this repository if needed and moves into it, so the notebook finds the saved Torvik snapshots in `raw/torvik/`.
 2. **Kernel → Restart and run all.** The first run downloads every scoreboard and box score (about 3 minutes). Later runs read `raw/` and finish in seconds.
 3. Torvik refuses requests from Colab. If the download cell says so, open the CSV in a browser, save it as `raw/torvik/torvik_<today>.csv`, and rerun.
 4. The load uses `INSERT OR REPLACE` on primary keys, so rerunning on a later day adds the new games and the new snapshot without duplicates. The notebook prints the row counts after two loads to show this.
@@ -73,6 +71,14 @@ Code in [`api/main.py`](./api/main.py), packages in [`api/requirements.txt`](./a
 Labels in `/teams`: **Earned it**, **Schedule-padded**, **Record ahead of rating**, **Better than its record**, **Holding steady**, **Struggling** (rules in `api/main.py` and notebook section 6).
 
 
+
+## Use of AI tools
+
+Following the course's AI policy, we disclose that we used Claude (Anthropic) on this project. TODO: check this list matches what your team did, and edit it.
+
+- **Written with Claude:** the pipeline and SQL code in the notebook, the generated answer text in section 4, the charts, the API (`api/main.py`), and this README's Data, How to run, database, and API sections.
+- **Edited with Claude:** grammar and factual corrections in the summary, key findings, and reflection.
+- **Written by our team:** the summary, key findings, reflection answers, and presentation. We checked the results against the notebook output.
 
 ## Key findings
 
