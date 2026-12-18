@@ -4,20 +4,18 @@
 
 > Which ACC men's basketball teams are as good as their records, and which ones built their records on easy opponents?
 
-<!-- STAGED FOR YOU TO WRITE: every "TODO" below is yours. The facts in the "notes" blocks come from the final notebook run on 2026-12-17. Use them, put them in your own words, and delete the notes before you submit. -->
-
 ## Team
 
 | Name | GitHub | Role / main contributions |
 |------|--------|---------------------------|
-| Elijah Schoeniger | elijashschoeniger-cpu | Torvik ratings and the name crosswalk |
+| Elijah Schoeniger | elijahschoeniger-cpu | Torvik ratings and the name crosswalk |
 | Elijah Schoeniger | elijahschoeniger-cpu | ESPN pulls and box scores |
 | Elijah Schoeniger | elijahschoeniger-cpu | SQLite schema and the six queries |
 | AJ Amos | pizzeman | The API, plus chart 4 (drawn by someone who did not write the API) |
 
 ## Summary
 
-We set out to investigate the relationship between an ACC teams schedule and their record. The data we used derived from ESPN and Bart Torvik (analyst). We found that there is some discrepancy between the win record and the quality of team, though they do agree broadly across the ACC. For example, Pittsburgh looks better than how the team actually played (11-1, 1st in win % but 13th in efficiency margin at +14.0) Some teams are more reliant on individual players (e.g., NC State is reliant on Paul McNeil Jr.). The Barthag (rating developed by Torvik) is an accurate predictor for 70% of the 126 ACC games that we analyzed this season, with Louisville having the highest averaged Barthag (0.688).
+We set out to investigate the relationship between an ACC team's schedule and its record. The data we used came from ESPN and Bart Torvik (analyst). We found that there is some discrepancy between the win record and the quality of team, though they do agree broadly across the ACC. For example, Pittsburgh's record looks better than how the team actually played (11-1, 1st in win % but 13th in efficiency margin at +14.0). Some teams are more reliant on individual players (e.g., NC State is reliant on Paul McNeil Jr.). The Barthag (rating developed by Torvik) picked the winner in 77% of the 126 games that we analyzed this season, and Louisville faced the hardest schedule (its opponents' average Barthag was 0.688).
 
 ## Links
 
@@ -78,10 +76,10 @@ Labels in `/teams`: **Earned it**, **Schedule-padded**, **Record ahead of rating
 
 ## Key findings
 
-- Pittsburgh, Syracuse, Boston College had records ahead of their ratings; Louisville and North Carolina had ratings ahead of their record.
-- Louisville had the hardest schedule (0.688) and Syracuse the easiest (0.394).
-- ACC teams average 69.8 possessions per game based on 215 team-games. The win margin is within five point 39 times in 215 team-games.
-- Barthag predicted 77% of 126 games, and 53 out of 53 when the gap was at least 0.30.
+- Pittsburgh, Syracuse, and Boston College had records ahead of their ratings; Louisville and North Carolina had ratings ahead of their records (18 teams, 215 team-games).
+- Louisville had the hardest schedule (opponents' average Barthag 0.688) and Syracuse the easiest (0.394).
+- ACC teams average 69.8 possessions per game based on 215 team-games. The final margin was five points or fewer in 39 of those 215 team-games.
+- The team with the higher Barthag won 97 of 126 games (77%), and 53 of 53 when the gap was at least 0.30.
 
 ## Reflection
 
@@ -90,40 +88,49 @@ _Every member contributes. Write at least one solid paragraph for each question.
 ### 1. The crosswalk
 _Which names failed to match, how did you fix them, and what would have happened to your answers if one ACC school had gone unmatched?_
 
-Some of the team names did not match up with each other. These were fixed by hand. For example, NC State was written as N.C. State. One name did fail to match (Adams State) because it is not Division I. Our automatic pass covered instances of lowercase "st" versus "state", dealt with stripping punctuation and the short name/display names matched 161 out of 170 teams.  next were a round of hand fixes, such as Miami to Miami, Florida, NC State to N.C. State, Old Miss to Mississippi, UConn to Connecticut, and a few other college name edits.  because it wasn't in Torvik, Adams State was left unmatched because it was not Division 1. the notebook shows all 18 ACC teams were matched, and no Torvik row is used twice. 
+Some of the team names did not match between ESPN and Torvik. Our automatic pass handled lowercase, "St." versus "State", and stripped punctuation, and by trying ESPN's short and display names it matched 161 of 170 teams. Next came a round of hand fixes, such as Miami to Miami FL, NC State to N.C. State, Ole Miss to Mississippi, UConn to Connecticut, and a few other school names. Adams State was left unmatched because it is not Division I, so Torvik does not rate it. The notebook shows that all 18 ACC teams were matched and that no Torvik row is used twice.
+
+**TODO:** what would have happened to your answers if one ACC school had gone unmatched.
 
 
 ### 2. A pipeline decision
-_Choose one decision. What else could you have done, and how might your results have changed?_
+_Choose one decision, such as how you handled unrated opponents, how you estimated possessions, or how you assigned game dates. What else could you have done, and how might your results have changed?_
 
-Converting game dates time could have had a large impact. We chose to standardize the dates as Eastern Standard, which moved 139 teams back to the previous day. Having inaccurate and non-standard datetimes would disrupt our time-based graphs, such as win margins. Dates shift earlier/later and spikes are no longer as visible. Also, opponents would no longer accurately line up. Instead, we could have chosen another timezone besides EST with similar trends. The only part that would need to accommodate this shift is the start of preseason; that cut-off must line up with whatever timezone we choose. 
+Converting game times to dates could have had a large impact. We chose to standardize the dates to Eastern time, which moved 139 of 214 games back to the previous day. Having inaccurate and non-standard datetimes would disrupt our time-based graphs, such as win margins. Dates would shift earlier or later, and spikes would no longer be as visible. Also, opponents would no longer accurately line up.
+
+**TODO:** the alternative (using ESPN's UTC dates as they come) and how it would have changed your results, especially Q6.
 
 ### 3. Trust
 _If the pipeline ran automatically every morning for the rest of the season, what would break first, and how would you find out?_
 
-Torvik would refuse requests from Colab, and we would know because the cell outputs when the command fails. Also, data would not change day after day since the program will just be using stale data. To fix, the project can be converted into a simple python script that is stored and maintained on Github outside of a Colab notebook. That script has access to the public Torvik API. We would know that the service works by seeing updated data day after day. The Torvik already had games which played the evening it was downloaded, so California showed 9-3 on Torvik, but 8-3 in our data because of the mismatch in download times. 
+Torvik would refuse requests from Colab, and we would know because the cell prints a message when the download fails. The rest of the notebook would keep running on the last snapshot, so the data would quietly go stale. Torvik's file also already included games played the evening it was downloaded, so California showed 9-3 on Torvik but 8-3 in our data because of the difference in download times.
+
+**TODO:** how you would find out each morning that the ratings had gone stale.
 
 
 ### 4. Your numbers and Torvik's
 _Describe a place where your own calculation and Torvik's rating told different stories. Which did you believe, and why?_
 
-With Louisville, our raw margin per 100 possessions was +11.9, whereas the Torvik-adjusted margin was 23.1. for Syracuse, our raw margin per 100 was +27.5, whereas the Torvik-adjusted margin was +14.4. For Miami, +36 versus +26.9, and Wake Forest, +22.7 versus +14.1.  The gap between raw and adjusted margin correlates approximately -0.85 with the strength of the opponent. Torvik's favorite won 97 of 126 games, or 77% of the time, and 53 for 53 when the Barthag gap was 0.3 or more. 
+With Louisville, our raw margin per 100 possessions was +11.9, whereas the Torvik-adjusted margin was +23.1. For Syracuse, our raw margin per 100 was +27.5, whereas the Torvik-adjusted margin was +14.4. For Miami, it was +36.0 versus +26.9, and for Wake Forest, +22.7 versus +14.1. The gap between raw and adjusted margin correlates approximately -0.85 with the strength of the opponent. Torvik's favorite won 97 of 126 games, or 77% of the time, and 53 of 53 when the Barthag gap was 0.30 or more.
+
+**TODO:** which one you believed, and why.
 
 ### 5. Teamwork
 _How did your team divide the work, and what would you change with another week?_
 
-Eli - in charge of extracting, transforming, and loading data for project. Also, organizing colab and API calls
+- **Eli:** extracting, transforming, and loading the data; organizing the Colab notebook and API calls.
+- **AJ:** developing the presentation, writing the report, and verifying the API.
 
-AJ - in charge of developing presentation, writing report, and verifying API implementation
+With another week, we would want to automate this pipeline outside of a Jupyter notebook, as a Python script that runs every morning.
 
-With another week, we would want to work on automating this program independently of Jupyter notebook. Discussed above, ideally we'd move the project to a separate Python script with unlimited access to Torvik data. In this way, the csv does not need to be downloaded manually from the Internet.
+**TODO:** what that script would do when Torvik blocks the download (Torvik has no public API, so a script can be refused too).
 
 ## Presentation outline (≤ 8 minutes, every member speaks)
 
 | Part | Time | Speaker | One-sentence claim with its number |
 |---|---|---|---|
-| The question | 0.5 min | AJ Amos | How accurate are ACC records at predicting Division 1 skill? |
-| Data and pipeline, plus one decision you can defend | 1.5 min | AJ Amos | Chose to standardize team name and timezone. |
+| The question | 0.5 min | AJ Amos | How accurate are ACC records at predicting Division I skill? |
+| Data and pipeline, plus one decision you can defend | 1.5 min | AJ Amos | Chose to standardize team names and time zones. |
 | Findings, Q1 to Q6 | 4 min | Elijah Schoeniger | TODO |
 | Live API call | 1 min | AJ Amos |  |
 | What broke | 1 min | Elijah Schoeniger | TODO |
