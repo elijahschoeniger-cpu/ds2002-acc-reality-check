@@ -108,6 +108,10 @@ Then put the address in the table above and in `API_URL` in notebook section 6, 
 ## Key findings
 
 _TODO: three to five bullets, each with its number and the number of games it rests on._
+- Pittsburgh, Syracuse, Boston College had records ahead of their ratings; Louisville and North Carolina had ratings ahead of their record.
+- Louisville had the hardest schedule (0.688) and Syracuse the easiest (0.394).
+- ACC teams average 69,8 possessions per game based on 215 team-games. The win margin is within five point 39 times in the same 215 team-games.
+- Barthag predicted 77% of 126 games, and 53 out of 53 when the gap was at least 0.30.
 
 > **Notes (delete before submitting).** All of these come from notebook section 4.
 > - Q1: records ahead of ratings: Pittsburgh, Syracuse, Boston College, SMU, California and Wake Forest; ratings ahead of records: Louisville and North Carolina (correlation 0.56).
@@ -124,21 +128,21 @@ _Every member contributes. Write at least one solid paragraph for each question.
 ### 1. The crosswalk
 _Which names failed to match, how did you fix them, and what would have happened to your answers if one ACC school had gone unmatched?_
 
-TODO
+Some of the team names did not match up with each other. These were fixed by hand. For example, NC State was written as N.C. State. One name did fail to match (Adams State) because it is not Division I.
 
 > **Notes (delete).** The automatic pass (lowercase, `&` → and, St./State, punctuation stripped, trying ESPN's location, short name, and display name) matched 161 of 170 ESPN teams. Fixed by hand: Miami → Miami FL, NC State → N.C. State, Ole Miss → Mississippi, UConn → Connecticut, UAlbany → Albany, SE Louisiana → Southeastern Louisiana, Long Island University → LIU, Texas A&M-Corpus Christi → Texas A&M Corpus Chris. Left unmatched because it has no Torvik row (not Division I): Adams State. The notebook asserts that all 18 ACC teams match and that no Torvik row is used twice. An unmatched ACC school drops out of every inner join to `ratings` without any error message. Think about which answers would then cover 17 teams.
 
 ### 2. A pipeline decision
 _Choose one decision. What else could you have done, and how might your results have changed?_
 
-TODO
+Converting game dates time could have had a large impact. We chose to standardize the dates as Eastern Standard, which moved 139 teams back to the previous day. Having inaccurate and non-standard datetimes would disrupt our time-based graphs, such as win margins. Dates shift earlier/later and spikes are no longer as visible. Also, opponents would no longer accurately line up. Instead, we could have chosen another timezone besides EST with similar trends. The only part that would need to accommodate this shift is the start of preseason; that cut-off must line up with whatever timezone we choose. 
 
 > **Notes (delete).** Candidates from the decision log (notebook section 5): (a) game dates from Eastern time, which moved 139 of 214 games to the previous day; (b) unrated opponents kept in records but left out of the Q2 average and Q6 (1 game); (c) possessions estimated as FGA − OREB + TO + 0.475·FTA, averaged across both teams; (d) Q6 snapshots filled from Torvik's daily archive with a strict "dated before the game" rule.
 
 ### 3. Trust
 _If the pipeline ran automatically every morning for the rest of the season, what would break first, and how would you find out?_
 
-TODO
+Torvik would refuse requests from Colab, and we would know because the cell outputs when the command fails. Also, data would not change day after day since the program will just be using stale data. To fix, the project can be converted into a simple python script that is stored and maintained on Github outside of a Colab notebook. That script has access to the public Torvik API. We would know that the service works by seeing updated data day after day.
 
 > **Notes (delete).** Things that actually came up or nearly did: Torvik refuses requests from Colab; Torvik retired the per-day archive files in favor of a season bundle; the live CSV already includes games from the evening it was downloaded (California 9-3 on Torvik vs. 8-3 in our games); one team-game's player points don't add up to the team score (1 of 428); ESPN's JSON is undocumented. The pipeline's `require()` helper and asserts fail loudly.
 
@@ -155,14 +159,16 @@ _How did your team divide the work, and what would you change with another week?
 Eli - in charge of extracting, transforming, and loading data for project. Also, organizing colab and API calls
 AJ - in charge of developing presentation, writing report, and verifying API implementation
 
+With another week, we would want to work on automating this program independently of Jupyter notebook. Discussed above, ideally we'd move the project to a separate Python script with unlimited access to Torvik data. In this way, the csv does not need to be downloaded manually from the Internet.
+
 ## Presentation outline (≤ 8 minutes, every member speaks)
 
 | Part | Time | Speaker | One-sentence claim with its number |
 |---|---|---|---|
-| The question | 0.5 min | AJ Amos | TODO |
-| Data and pipeline, plus one decision you can defend | 1.5 min | AJ Amos | TODO |
+| The question | 0.5 min | AJ Amos | How accurate are ACC records at predicting Division 1 skill? |
+| Data and pipeline, plus one decision you can defend | 1.5 min | AJ Amos | Chose to standardize team name and timezone. |
 | Findings, Q1 to Q6 | 4 min | Elijah Schoeniger | TODO |
-| Live API call | 1 min | AJ Amos | TODO |
+| Live API call | 1 min | AJ Amos |  |
 | What broke | 1 min | Elijah Schoeniger | TODO |
 
 ## Submission checklist (due Fri Dec 18, 11:59 pm ET)
