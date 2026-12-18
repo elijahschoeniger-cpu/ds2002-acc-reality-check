@@ -10,16 +10,14 @@
 
 | Name | GitHub | Role / main contributions |
 |------|--------|---------------------------|
-| TODO | TODO | Torvik ratings and the name crosswalk |
-| TODO | TODO | ESPN pulls and box scores |
-| TODO | TODO | SQLite schema and the six queries |
-| TODO | TODO | The API, plus chart 4 (drawn by someone who did not write the API) |
+| Elijah Schoeniger | elijashschoeniger-cpu | Torvik ratings and the name crosswalk |
+| Elijah Schoeniger | elijahschoeniger-cpu | ESPN pulls and box scores |
+| Elijah Schoeniger | elijahschoeniger-cpu | SQLite schema and the six queries |
+| AJ Amos | pizzeman | The API, plus chart 4 (drawn by someone who did not write the API) |
 
 ## Summary
 
-_TODO: one short paragraph. What did you set out to learn, and what did you find?_
-
-> **Notes (delete before submitting).** Record and rating correlate only 0.56 across the 18 teams. Records that run ahead of the rating: Pittsburgh (11-1, 1st in win %, 13th in efficiency margin), Syracuse (9-2, 4th in win %, 11th in efficiency margin), Boston College (9-3, 8th in win %, 15th in efficiency margin), SMU (10-2, 3rd in win %, 9th in efficiency margin), California (9-3, 8th in win %, 14th in efficiency margin) and Wake Forest (9-3, 8th in win %, 12th in efficiency margin). Ratings ahead of the record: Louisville (8-4, 15th in win %, 4th in efficiency margin) and North Carolina (8-3, 14th in win %, 7th in efficiency margin). The favorite by pre-game Barthag won 97 (77.0%) of 126 games.
+We set out to investigate the relationship between an ACC teams schedule and their record. The data we used derived from ESPN and Bart Torvik (analyst). We found that there is some discrepancy between the win record and the quality of team, though they do agree broadly across the ACC. For example, Pittsburgh looks better than how the team actually played (11-1, 1st in win % but 13th in efficiency margin at +14.0) Some teams are more reliant on individual players (e.g., NC State is reliant on Paul McNeil Jr.). The Barthag (rating developed by Torvik) is an accurate predictor for 70% of the 126 ACC games that we analyzed this season, with Louisville having the highest averaged Barthag (0.688).
 
 ## Links
 
@@ -28,7 +26,7 @@ _TODO: one short paragraph. What did you set out to learn, and what did you find
 | Final notebook | [`2026-12-18 — ACC Reality Check — Capstone.ipynb`](./2026-12-18%20—%20ACC%20Reality%20Check%20—%20Capstone.ipynb) |
 | Live API | TODO: `https://USERNAME.pythonanywhere.com` (docs at `/docs`) |
 | Presentation video (≤ 8 min, every member speaks) | TODO: link that opens in a private window with no login |
-| Slides | TODO: link or `slides/` |
+| Slides | [link to slides](https://docs.google.com/presentation/d/1Hdb213vNALJriUpx1_3n91E4mY5ZbRM8LBQyNR_un6U/edit?usp=sharing) |
 
 ## Data
 
