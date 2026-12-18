@@ -113,6 +113,7 @@ With Louisville, our raw margin per 100 possessions was +11.9, whereas the Torvi
 _How did your team divide the work, and what would you change with another week?_
 
 Eli - in charge of extracting, transforming, and loading data for project. Also, organizing colab and API calls
+
 AJ - in charge of developing presentation, writing report, and verifying API implementation
 
 With another week, we would want to work on automating this program independently of Jupyter notebook. Discussed above, ideally we'd move the project to a separate Python script with unlimited access to Torvik data. In this way, the csv does not need to be downloaded manually from the Internet.
@@ -127,12 +128,3 @@ With another week, we would want to work on automating this program independentl
 | Live API call | 1 min | AJ Amos |  |
 | What broke | 1 min | Elijah Schoeniger | TODO |
 
-## Submission checklist (due Fri Dec 18, 11:59 pm ET)
-
-- [ ] Rerun the notebook on the 18th (Restart & Run All) so it has the newest games and snapshot, then push with its outputs
-- [ ] `acc.db` from that run committed **and** uploaded to PythonAnywhere, site reloaded
-- [ ] `API_URL` in section 6 set to the live address; chart 4 printed "calling the API at https://…pythonanywhere.com"
-- [ ] Team names in notebook section 0 and in this README; chart 4's author named in section 6
-- [ ] Summary, key findings, and the five reflection answers written; notes blocks deleted
-- [ ] Video recorded, link tested in a private window, pasted here and in notebook section 8
-- [ ] Canvas: repo URL, live API URL, video link
